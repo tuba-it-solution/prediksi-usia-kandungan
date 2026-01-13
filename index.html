@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Pregnancy Tracker</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff9a9e;
+            --primary-dark: #ff758c;
+            --accent: #a18cd1;
+            --bg-gradient: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
+            --card-bg: #ffffff;
+            --text-dark: #4a4a4a;
+            --text-light: #888888;
+            --success: #4facfe;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Changed to start for scrolling content */
+        }
+
+        .container {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 600px; /* Slightly wider for more info */
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            margin-top: 20px;
+            margin-bottom: 40px;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--primary-dark);
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        header p {
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        /* Input Section */
+        .input-section {
+            background: #fff0f1;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px solid #ffe0e3;
+            margin-bottom: 25px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .date-input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ffccd5;
+            border-radius: 10px;
+            font-size: 16px;
+            outline: none;
+            color: var(--text-dark);
+            transition: border-color 0.3s;
+            background: white;
+        }
+
+        input[type="date"]:focus {
+            border-color: var(--primary);
+        }
+
+        .btn-calc {
+            width: 100%;
+            margin-top: 15px;
+            padding: 14px;
+            background: linear-gradient(to right, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.3);
+            transition: transform 0.2s;
+        }
+
+        .btn-calc:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Results Grid */
+        #result-area {
+            display: none;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 16px;
+            text-align: center;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .stat-card.main {
+            grid-column: span 2;
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            color: white;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            opacity: 0.8;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .stat-card.main .stat-value {
+            font-size: 28px;
+        }
+
+        /* Advice Section */
+        .advice-box {
+            background: #fff;
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .advice-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .advice-header i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .advice-content {
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-dark);
+        }
+
+        ul.advice-list {
+            padding-left: 20px;
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        .disclaimer {
+            font-size: 11px;
+            color: #ccc;
+            text-align: center;
+            margin-top: 30px;
+            font-style: italic;
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            .stat-card.main {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-baby-carriage"></i> Kalkulator Ibu Hamil</h1>
+            <p>Pantau perkembangan janin & kesehatan Ibu</p>
+        </header>
+
+        <div class="input-section">
+            <label for="hpht">Masukkan Hari Pertama Haid Terakhir (HPHT):</label>
+            <div class="date-input-wrapper">
+                <input type="date" id="hpht" required>
+            </div>
+            <button class="btn-calc" onclick="calculatePregnancy()">
+                Lihat Hasil Analisa
+            </button>
+        </div>
+
+        <div id="result-area">
+            <div class="stats-grid">
+                <div class="stat-card main">
+                    <div class="stat-label" style="color:white;">Usia Kehamilan</div>
+                    <div class="stat-value" id="gestationalAge">0 Minggu</div>
+                    <small id="trimesterInfo" style="font-size:12px; opacity:0.9;">Trimester 1</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">HPL (Due Date)</div>
+                    <div class="stat-value" style="color:var(--primary-dark)" id="dueDate">-</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Estimasi Berat</div>
+                    <div class="stat-value" style="color:var(--accent)" id="fetalWeight">-</div>
+                </div>
+            </div>
+
+            <div class="advice-box">
+                <div class="advice-header">
+                    <i class="fas fa-apple-alt"></i> Saran Makanan
+                </div>
+                <div class="advice-content" id="foodAdvice">
+                    </div>
+            </div>
+
+            <div class="advice-box" style="border-left-color: var(--accent);">
+                <div class="advice-header" style="color: var(--accent);">
+                    <i class="fas fa-pills"></i> Suplemen & Vitamin
+                </div>
+                <div class="advice-content" id="medAdvice">
+                    </div>
+            </div>
+            
+            <div class="disclaimer">
+                *Data berat janin adalah rata-rata statistik. Konsultasikan dengan Dokter/Bidan untuk hasil USG yang akurat. Jangan minum obat tanpa resep dokter.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calculatePregnancy() {
+            const hphtInput = document.getElementById('hpht').value;
+            
+            if (!hphtInput) {
+                alert("Mohon pilih tanggal HPHT terlebih dahulu.");
+                return;
+            }
+
+            const hphtDate = new Date(hphtInput);
+            const today = new Date();
+            
+            // Validasi tanggal
+            if (hphtDate > today) {
+                alert("HPHT tidak boleh melebihi tanggal hari ini.");
+                return;
+            }
+
+            // Hitung selisih waktu
+            const diffTime = Math.abs(today - hphtDate);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+            
+            const weeks = Math.floor(diffDays / 7);
+            const days = diffDays % 7;
+
+            // Validasi max kehamilan (42 minggu lebih dianggap overdue/error input)
+            if (weeks > 42) {
+                alert("Jarak tanggal terlalu jauh (lebih dari 42 minggu). Mohon cek kembali input tahun HPHT.");
+                return;
+            }
+
+            // Hitung HPL (Naegele's Rule simpel: HPHT + 280 hari)
+            const dueDateObj = new Date(hphtDate);
+            dueDateObj.setDate(dueDateObj.getDate() + 280);
+            
+            const options = { day: 'numeric', month: 'long', year: 'numeric' };
+            const formattedDueDate = dueDateObj.toLocaleDateString('id-ID', options);
+
+            // Update UI Stats
+            document.getElementById('gestationalAge').innerText = `${weeks} Minggu ${days} Hari`;
+            document.getElementById('dueDate').innerText = formattedDueDate;
+
+            // Tentukan Trimester
+            let trimester = "";
+            if (weeks < 14) trimester = "Trimester 1 (Pembentukan Organ)";
+            else if (weeks < 28) trimester = "Trimester 2 (Perkembangan Pesat)";
+            else trimester = "Trimester 3 (Pematangan & Persiapan Lahir)";
+            document.getElementById('trimesterInfo').innerText = trimester;
+
+            // Estimasi Berat & Advice Logic
+            updateAdvice(weeks);
+
+            // Tampilkan hasil
+            const resultArea = document.getElementById('result-area');
+            resultArea.style.display = 'block';
+            resultArea.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateAdvice(weeks) {
+            const weightEl = document.getElementById('fetalWeight');
+            const foodEl = document.getElementById('foodAdvice');
+            const medEl = document.getElementById('medAdvice');
+
+            // 1. Logika Berat Janin (Rata-rata WHO/Medis Sederhana)
+            let weightTxt = "";
+            if (weeks < 8) weightTxt = "< 1 gram";
+            else if (weeks < 12) weightTxt = "14 - 20 gram";
+            else if (weeks < 16) weightTxt = "100 - 150 gram";
+            else if (weeks < 20) weightTxt = "300 - 350 gram";
+            else if (weeks < 24) weightTxt = "600 - 700 gram";
+            else if (weeks < 28) weightTxt = "1 - 1.1 kg";
+            else if (weeks < 32) weightTxt = "1.7 - 1.8 kg";
+            else if (weeks < 36) weightTxt = "2.6 - 2.7 kg";
+            else weightTxt = "2.9 - 3.5 kg";
+            
+            weightEl.innerText = weightTxt;
+
+            // 2. Logika Saran Makanan & Obat
+            let foodContent = "";
+            let medContent = "";
+
+            if (weeks < 14) {
+                // Trimester 1
+                foodContent = `
+                    <ul class="advice-list">
+                        <li><strong>Jahe & Biskuit:</strong> Untuk mengurangi mual (Morning Sickness).</li>
+                        <li><strong>Sayuran Hijau:</strong> Bayam, brokoli (sumber Asam Folat).</li>
+                        <li><strong>Hindari:</strong> Makanan mentah/setengah matang (sushi, steak rare), nanas muda berlebih.</li>
+                        <li><strong>Protein:</strong> Telur matang sempurna, ayam.</li>
+                    </ul>`;
+                medContent = `
+                    <ul class="advice-list">
+                        <li><strong>Asam Folat (400mcg):</strong> SANGAT PENTING untuk mencegah cacat tabung saraf.</li>
+                        <li><strong>Vitamin B6:</strong> Jika mual berlebihan (konsul dokter).</li>
+                        <li><strong>Hindari:</strong> Obat jerawat (retinoid), obat diet.</li>
+                    </ul>`;
+            } else if (weeks < 28) {
+                // Trimester 2
+                foodContent = `
+                    <ul class="advice-list">
+                        <li><strong>Kalsium Tinggi:</strong> Susu, yogurt, keju (untuk tulang janin).</li>
+                        <li><strong>Zat Besi:</strong> Daging merah, hati ayam (cegah anemia).</li>
+                        <li><strong>Serat:</strong> Buah-buahan (pepaya matang) untuk cegah sembelit.</li>
+                        <li><strong>Air Putih:</strong> Minimal 2.5 - 3 liter sehari.</li>
+                    </ul>`;
+                medContent = `
+                    <ul class="advice-list">
+                        <li><strong>Tablet Tambah Darah (Fe):</strong> Rutin diminum (sebaiknya malam hari).</li>
+                        <li><strong>Kalsium & Vitamin D:</strong> Penunjang pertumbuhan tulang.</li>
+                        <li><strong>Vaksin TT:</strong> Cek jadwal dengan bidan/dokter.</li>
+                    </ul>`;
+            } else {
+                // Trimester 3
+                foodContent = `
+                    <ul class="advice-list">
+                        <li><strong>Omega-3 (DHA):</strong> Ikan matang (salmon/kembung) untuk otak janin.</li>
+                        <li><strong>Karbohidrat Kompleks:</strong> Nasi merah, oat (energi persalinan).</li>
+                        <li><strong>Porsi Kecil tapi Sering:</strong> Untuk menghindari 'begah' atau heartburn.</li>
+                        <li><strong>Kurangi Garam:</strong> Untuk mencegah kaki bengkak.</li>
+                    </ul>`;
+                medContent = `
+                    <ul class="advice-list">
+                        <li><strong>Lanjutkan Zat Besi & Kalsium:</strong> Hingga persalinan.</li>
+                        <li><strong>Persiapan Laktasi:</strong> Suplemen pelancar ASI (opsional/jika perlu).</li>
+                        <li><strong>Siapkan Tas Bersalin:</strong> Dokumen BPJS, KTP, baju bayi.</li>
+                    </ul>`;
+            }
+
+            foodEl.innerHTML = foodContent;
+            medEl.innerHTML = medContent;
+        }
+    </script>
+</body>
+</html>
