@@ -141,6 +141,30 @@
                         </div>
                     </div>
 
+                    <!-- Kartu Ilustrasi Perkembangan Janin -->
+                    <div class="bg-white rounded-[2rem] p-6 md:p-8 border border-brand-100 shadow-md relative overflow-hidden group transition-all hover:shadow-lg">
+                        <div class="absolute -right-10 -top-10 w-40 h-40 bg-brand-50 rounded-full blur-3xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+                        <div class="absolute -left-10 -bottom-10 w-32 h-32 bg-purple-50 rounded-full blur-2xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+                        
+                        <div class="flex flex-col md:flex-row items-center gap-6 md:gap-8 relative z-10">
+                            <!-- Visual Avatar -->
+                            <div class="w-32 h-32 md:w-40 md:h-40 shrink-0 bg-gradient-to-br from-brand-100 to-purple-100 rounded-full flex items-center justify-center text-7xl shadow-inner border-4 border-white transform transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3" id="fetalEmoji">
+                                🐣
+                            </div>
+                            
+                            <!-- Deskripsi -->
+                            <div class="text-center md:text-left flex-grow">
+                                <div class="inline-block px-4 py-1.5 bg-brand-50 text-brand-600 text-xs font-bold rounded-full mb-3 uppercase tracking-wider border border-brand-100">
+                                    <i class="fas fa-info-circle mr-1"></i> Perkembangan Saat Ini
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-3" id="fetalSize">Sebesar Biji Popy</h3>
+                                <p class="text-gray-600 leading-relaxed text-sm md:text-base bg-white/50 backdrop-blur-sm rounded-xl p-4 border border-gray-50 shadow-sm" id="fetalDesc">
+                                    Pembuahan baru saja terjadi dan sel-sel mulai membelah dengan sangat cepat untuk membentuk embrio.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- Kartu Nasihat -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
                         <!-- Nasihat Makanan -->
@@ -281,6 +305,9 @@
             // Perbarui Nasihat & Berat
             updateAdvice(weeks);
 
+            // Perbarui Ilustrasi Janin
+            updateFetalIllustration(weeks);
+
             // Tampilkan Area Hasil
             const resultArea = document.getElementById('result-area');
             resultArea.classList.remove('hidden');
@@ -372,6 +399,27 @@
 
             foodEl.innerHTML = foodContent;
             medEl.innerHTML = medContent;
+        }
+
+        // --- FUNGSI ILUSTRASI JANIN ---
+        function updateFetalIllustration(weeks) {
+            let illust = {};
+
+            if (weeks < 5) illust = { emoji: '🌱', size: 'Biji Popy', desc: 'Sistem saraf, tulang belakang, dan otak janin mulai terbentuk perlahan dari lapisan ektoderm embrio.' };
+            else if (weeks < 9) illust = { emoji: '🫐', size: 'Blueberry', desc: 'Jantung janin sudah mulai berdetak! Tangan dan kaki mungilnya mulai terbentuk menyerupai tunas kecil.' };
+            else if (weeks < 13) illust = { emoji: '🍋', size: 'Jeruk Nipis', desc: 'Semua organ utama telah terbentuk. Janin mulai bisa bergerak sedikit di dalam cairan ketuban meski Ibu belum bisa merasakannya.' };
+            else if (weeks < 17) illust = { emoji: '🥑', size: 'Alpukat', desc: 'Sistem peredaran darah dan saluran kemih mulai berfungsi penuh. Janin bahkan sudah bisa menghisap jempolnya.' };
+            else if (weeks < 21) illust = { emoji: '🍌', size: 'Pisang', desc: 'Indera pendengaran berkembang pesat. Janin mungkin bisa mendengar detak jantung Ibu dan suara dari luar rahim.' };
+            else if (weeks < 25) illust = { emoji: '🌽', size: 'Jagung', desc: 'Paru-parunya mulai berkembang. Janin mulai aktif merespons suara dari luar, cahaya, dan sentuhan pada perut.' };
+            else if (weeks < 29) illust = { emoji: '🍆', size: 'Terong', desc: 'Mata janin mulai bisa membuka dan menutup. Siklus tidur dan bangunnya pun mulai teratur setiap harinya.' };
+            else if (weeks < 33) illust = { emoji: '🍈', size: 'Labu Air', desc: 'Tulang-tulangnya semakin keras, namun tengkorak masih lunak untuk persiapan lahir. Berat badan janin bertambah sangat pesat.' };
+            else if (weeks < 37) illust = { emoji: '🥭', size: 'Pepaya', desc: 'Ruang gerak di dalam rahim semakin sempit. Posisi kepala janin biasanya sudah mulai turun perlahan ke rongga panggul.' };
+            else if (weeks < 41) illust = { emoji: '🍉', size: 'Semangka', desc: 'Sistem pernapasan dan organ lainnya sudah matang sempurna. Janin sudah berukuran optimal dan siap untuk dilahirkan ke dunia!' };
+            else illust = { emoji: '🎃', size: 'Labu Besar', desc: 'Kehamilan telah mencapai masa penuh (full term) atau melewati HPL. Janin terus menambah berat badan sambil menunggu waktu yang tepat untuk persalinan.' };
+
+            document.getElementById('fetalEmoji').innerText = illust.emoji;
+            document.getElementById('fetalSize').innerText = 'Ukuran Janin Sebesar ' + illust.size;
+            document.getElementById('fetalDesc').innerText = illust.desc;
         }
 
         // --- FUNGSI RIWAYAT (HISTORY) ---
