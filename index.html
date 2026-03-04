@@ -5,286 +5,227 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart Pregnancy Tracker</title>
     
+    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
+    <!-- Konfigurasi Tema Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899', /* Warna Utama */
+                            600: '#db2777',
+                            700: '#be185d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
     <style>
-        :root {
-            --primary: #ff9a9e;
-            --primary-dark: #ff758c;
-            --accent: #a18cd1;
-            --bg-gradient: linear-gradient(120deg, #fdfbfb 0%, #ebedee 100%);
-            --card-bg: #ffffff;
-            --text-dark: #4a4a4a;
-            --text-light: #888888;
-            --success: #4facfe;
+        /* Kustomisasi scrollbar untuk tabel pada tampilan mobile */
+        .table-container::-webkit-scrollbar {
+            height: 6px;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 4px;
         }
-
-        body {
-            background: var(--bg-gradient);
-            min-height: 100vh;
-            padding: 20px;
-            color: var(--text-dark);
-            display: flex;
-            justify-content: center;
-            align-items: flex-start; /* Changed to start for scrolling content */
+        .table-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
         }
-
-        .container {
-            background: var(--card-bg);
-            width: 100%;
-            max-width: 600px; /* Slightly wider for more info */
-            padding: 30px;
-            border-radius: 24px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
-            margin-top: 20px;
-            margin-bottom: 40px;
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
         }
-
-        /* Header */
-        header {
-            text-align: center;
-            margin-bottom: 30px;
+        
+        /* Animasi muncul halus */
+        .fade-in {
+            animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
-        header h1 {
-            color: var(--primary-dark);
-            font-size: 24px;
-            margin-bottom: 5px;
-        }
-
-        header p {
-            color: var(--text-light);
-            font-size: 14px;
-        }
-
-        /* Input Section */
-        .input-section {
-            background: #fff0f1;
-            padding: 20px;
-            border-radius: 16px;
-            border: 1px solid #ffe0e3;
-            margin-bottom: 25px;
-        }
-
-        label {
-            font-weight: 600;
-            font-size: 14px;
-            color: var(--text-dark);
-            margin-bottom: 8px;
-            display: block;
-        }
-
-        .date-input-wrapper {
-            position: relative;
-            display: flex;
-            align-items: center;
-        }
-
-        input[type="date"] {
-            width: 100%;
-            padding: 12px 15px;
-            border: 2px solid #ffccd5;
-            border-radius: 10px;
-            font-size: 16px;
-            outline: none;
-            color: var(--text-dark);
-            transition: border-color 0.3s;
-            background: white;
-        }
-
-        input[type="date"]:focus {
-            border-color: var(--primary);
-        }
-
-        .btn-calc {
-            width: 100%;
-            margin-top: 15px;
-            padding: 14px;
-            background: linear-gradient(to right, var(--primary), var(--primary-dark));
-            color: white;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.3);
-            transition: transform 0.2s;
-        }
-
-        .btn-calc:hover {
-            transform: translateY(-2px);
-        }
-
-        /* Results Grid */
-        #result-area {
-            display: none;
-            animation: slideUp 0.5s ease;
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .stat-card {
-            background: white;
-            padding: 15px;
-            border-radius: 16px;
-            text-align: center;
-            border: 1px solid #f0f0f0;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
-        }
-
-        .stat-card.main {
-            grid-column: span 2;
-            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
-            color: white;
-        }
-
-        .stat-label {
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
-            opacity: 0.8;
-        }
-
-        .stat-value {
-            font-size: 20px;
-            font-weight: 700;
-        }
-
-        .stat-card.main .stat-value {
-            font-size: 28px;
-        }
-
-        /* Advice Section */
-        .advice-box {
-            background: #fff;
-            border-left: 5px solid var(--primary);
-            padding: 20px;
-            border-radius: 0 12px 12px 0;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-        }
-
-        .advice-header {
-            display: flex;
-            align-items: center;
-            margin-bottom: 10px;
-            color: var(--primary-dark);
-            font-weight: 700;
-        }
-
-        .advice-header i {
-            margin-right: 10px;
-            font-size: 18px;
-        }
-
-        .advice-content {
-            font-size: 14px;
-            line-height: 1.6;
-            color: var(--text-dark);
-        }
-
-        ul.advice-list {
-            padding-left: 20px;
-            margin-top: 5px;
-        }
-
-        /* Footer */
-        .disclaimer {
-            font-size: 11px;
-            color: #ccc;
-            text-align: center;
-            margin-top: 30px;
-            font-style: italic;
-        }
-
-        @media (max-width: 480px) {
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-            .stat-card.main {
-                grid-column: span 1;
-            }
         }
     </style>
 </head>
-<body>
+<body class="bg-gradient-to-br from-brand-50 via-white to-purple-50 min-h-screen py-10 px-4 text-gray-800 antialiased">
 
-    <div class="container">
-        <header>
-            <h1><i class="fas fa-baby-carriage"></i> Kalkulator Ibu Hamil</h1>
-            <p>Pantau perkembangan janin & kesehatan Ibu</p>
-        </header>
-
-        <div class="input-section">
-            <label for="hpht">Masukkan Hari Pertama Haid Terakhir (HPHT):</label>
-            <div class="date-input-wrapper">
-                <input type="date" id="hpht" required>
+    <div class="max-w-4xl mx-auto space-y-8">
+        
+        <!-- Kartu Kalkulator Utama -->
+        <div class="bg-white rounded-[2rem] shadow-xl shadow-brand-100/50 overflow-hidden border border-brand-50">
+            <!-- Header Kartu -->
+            <div class="bg-gradient-to-r from-brand-400 to-brand-600 p-8 text-center text-white relative overflow-hidden">
+                <!-- Pola Background Transparan -->
+                <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=')]"></div>
+                <div class="relative z-10">
+                    <div class="w-16 h-16 mx-auto bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm mb-4 shadow-inner">
+                        <i class="fas fa-baby-carriage text-3xl"></i>
+                    </div>
+                    <h1 class="text-3xl font-bold tracking-tight mb-2">Smart Pregnancy Tracker</h1>
+                    <p class="text-brand-50 font-light">Pantau perkembangan janin & kesehatan Ibu dengan mudah</p>
+                </div>
             </div>
-            <button class="btn-calc" onclick="calculatePregnancy()">
-                Lihat Hasil Analisa
-            </button>
+
+            <!-- Area Konten -->
+            <div class="p-6 md:p-10">
+                <!-- Bagian Input -->
+                <div class="bg-brand-50/50 rounded-2xl p-6 border border-brand-100 mb-8 transition-all hover:border-brand-200 hover:bg-brand-50/80">
+                    <label for="hpht" class="block text-sm font-semibold text-gray-700 mb-3">
+                        Masukkan Hari Pertama Haid Terakhir (HPHT):
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <div class="relative flex-grow">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <i class="far fa-calendar-alt text-brand-400"></i>
+                            </div>
+                            <input type="date" id="hpht" class="w-full pl-12 pr-4 py-3.5 rounded-xl border border-brand-200 focus:ring-4 focus:ring-brand-100 focus:border-brand-400 outline-none transition-all bg-white text-gray-700 shadow-sm font-medium" required>
+                        </div>
+                        <button onclick="calculatePregnancy()" class="whitespace-nowrap bg-brand-500 hover:bg-brand-600 text-white font-semibold py-3.5 px-8 rounded-xl shadow-lg shadow-brand-500/30 transition-all transform hover:-translate-y-0.5 focus:ring-4 focus:ring-brand-200 active:transform-none">
+                            <i class="fas fa-calculator mr-2"></i> Hitung Sekarang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Area Hasil (Tersembunyi secara default) -->
+                <div id="result-area" class="hidden fade-in space-y-6">
+                    
+                    <!-- Grid Statistik -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                        <!-- Statistik Utama (Usia Kehamilan) -->
+                        <div class="md:col-span-3 bg-gradient-to-br from-purple-500 to-brand-500 rounded-2xl p-6 text-white shadow-lg relative overflow-hidden flex items-center justify-between">
+                            <div class="relative z-10">
+                                <p class="text-purple-100 text-sm font-medium uppercase tracking-wider mb-1 flex items-center">
+                                    <i class="fas fa-heartbeat mr-2 animate-pulse"></i> Usia Kehamilan Saat Ini
+                                </p>
+                                <h2 class="text-4xl md:text-5xl font-bold mb-3" id="gestationalAge">0 Minggu</h2>
+                                <span id="trimesterInfo" class="inline-flex items-center bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-medium shadow-sm border border-white/10">
+                                    Trimester 1
+                                </span>
+                            </div>
+                            <i class="fas fa-baby text-white/10 text-9xl absolute -right-6 -bottom-6 z-0 transform -rotate-12"></i>
+                        </div>
+
+                        <!-- Statistik 2 (HPL) -->
+                        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center text-center group">
+                            <div class="w-12 h-12 rounded-full bg-brand-50 text-brand-500 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-calendar-check text-xl"></i>
+                            </div>
+                            <p class="text-xs text-gray-500 uppercase font-semibold tracking-wider mb-1">Perkiraan Lahir (HPL)</p>
+                            <p class="text-xl font-bold text-gray-800" id="dueDate">-</p>
+                        </div>
+
+                        <!-- Statistik 3 (Berat) -->
+                        <div class="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm hover:shadow-md transition-shadow flex flex-col items-center justify-center text-center md:col-span-2 group">
+                             <div class="w-12 h-12 rounded-full bg-purple-50 text-purple-500 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                                <i class="fas fa-weight text-xl"></i>
+                            </div>
+                            <p class="text-xs text-gray-500 uppercase font-semibold tracking-wider mb-1">Estimasi Berat Janin</p>
+                            <p class="text-xl font-bold text-purple-600" id="fetalWeight">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Nasihat -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                        <!-- Nasihat Makanan -->
+                        <div class="bg-white rounded-2xl border border-green-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow">
+                            <div class="bg-green-50/50 px-5 py-4 border-b border-green-100 flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-green-100 text-green-600 flex items-center justify-center mr-3">
+                                    <i class="fas fa-apple-alt"></i>
+                                </div>
+                                <h3 class="font-bold text-green-800">Saran Makanan</h3>
+                            </div>
+                            <div class="p-5 text-sm text-gray-600" id="foodAdvice">
+                                <!-- Konten disisipkan via JS -->
+                            </div>
+                        </div>
+
+                        <!-- Nasihat Obat -->
+                        <div class="bg-white rounded-2xl border border-blue-100 shadow-sm overflow-hidden hover:shadow-md transition-shadow">
+                            <div class="bg-blue-50/50 px-5 py-4 border-b border-blue-100 flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center mr-3">
+                                    <i class="fas fa-pills"></i>
+                                </div>
+                                <h3 class="font-bold text-blue-800">Suplemen & Vitamin</h3>
+                            </div>
+                            <div class="p-5 text-sm text-gray-600" id="medAdvice">
+                                <!-- Konten disisipkan via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-8 pt-6 border-t border-gray-100">
+                        <p class="text-xs text-gray-400 italic">
+                            *Data berat janin adalah rata-rata statistik. Konsultasikan dengan Dokter/Bidan untuk hasil USG yang akurat. Jangan minum obat tanpa resep dokter.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
         </div>
 
-        <div id="result-area">
-            <div class="stats-grid">
-                <div class="stat-card main">
-                    <div class="stat-label" style="color:white;">Usia Kehamilan</div>
-                    <div class="stat-value" id="gestationalAge">0 Minggu</div>
-                    <small id="trimesterInfo" style="font-size:12px; opacity:0.9;">Trimester 1</small>
+        <!-- Bagian Tabel Riwayat -->
+        <div id="history-section" class="bg-white rounded-[2rem] shadow-lg border border-gray-100 p-6 md:p-8 hidden fade-in">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-6 gap-4">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-800 flex items-center">
+                        <i class="fas fa-history text-brand-400 mr-2"></i> Riwayat Perhitungan
+                    </h2>
+                    <p class="text-sm text-gray-500 mt-1">Menampilkan hingga 5 perhitungan terakhir Anda.</p>
                 </div>
-                <div class="stat-card">
-                    <div class="stat-label">HPL (Due Date)</div>
-                    <div class="stat-value" style="color:var(--primary-dark)" id="dueDate">-</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-label">Estimasi Berat</div>
-                    <div class="stat-value" style="color:var(--accent)" id="fetalWeight">-</div>
-                </div>
-            </div>
-
-            <div class="advice-box">
-                <div class="advice-header">
-                    <i class="fas fa-apple-alt"></i> Saran Makanan
-                </div>
-                <div class="advice-content" id="foodAdvice">
-                    </div>
-            </div>
-
-            <div class="advice-box" style="border-left-color: var(--accent);">
-                <div class="advice-header" style="color: var(--accent);">
-                    <i class="fas fa-pills"></i> Suplemen & Vitamin
-                </div>
-                <div class="advice-content" id="medAdvice">
-                    </div>
+                <button onclick="clearHistory()" class="text-sm text-red-500 hover:text-red-700 hover:bg-red-50 font-medium px-4 py-2 rounded-xl transition-colors flex items-center border border-red-100">
+                    <i class="fas fa-trash-alt mr-2"></i> Hapus Riwayat
+                </button>
             </div>
             
-            <div class="disclaimer">
-                *Data berat janin adalah rata-rata statistik. Konsultasikan dengan Dokter/Bidan untuk hasil USG yang akurat. Jangan minum obat tanpa resep dokter.
+            <div class="table-container overflow-x-auto rounded-xl border border-gray-200 bg-white">
+                <table class="w-full text-left border-collapse min-w-[650px]">
+                    <thead>
+                        <tr class="bg-gray-50/80 text-gray-600 text-xs uppercase tracking-wider border-b border-gray-200">
+                            <th class="p-4 font-semibold w-1/4">Tgl Hitung</th>
+                            <th class="p-4 font-semibold w-1/4">Tgl HPHT</th>
+                            <th class="p-4 font-semibold w-1/4">Usia Kehamilan</th>
+                            <th class="p-4 font-semibold w-1/4">HPL (Due Date)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody" class="divide-y divide-gray-100">
+                        <!-- Baris riwayat akan disisipkan di sini -->
+                    </tbody>
+                </table>
             </div>
         </div>
+
     </div>
 
     <script>
+        // Kunci untuk LocalStorage
+        const HISTORY_KEY = 'pregnancy_tracker_history';
+
+        // Setel tanggal maksimal input HPHT ke hari ini
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('hpht').setAttribute('max', today);
+            
+            // Tampilkan riwayat saat halaman dimuat
+            renderHistory();
+        });
+
         function calculatePregnancy() {
             const hphtInput = document.getElementById('hpht').value;
             
@@ -302,44 +243,60 @@
                 return;
             }
 
-            // Hitung selisih waktu
-            const diffTime = Math.abs(today - hphtDate);
+            // Normalisasi waktu untuk akurasi perhitungan hari
+            const hphtStart = new Date(hphtDate.getFullYear(), hphtDate.getMonth(), hphtDate.getDate());
+            const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+            
+            const diffTime = Math.abs(todayStart - hphtStart);
             const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
             
             const weeks = Math.floor(diffDays / 7);
             const days = diffDays % 7;
 
-            // Validasi max kehamilan (42 minggu lebih dianggap overdue/error input)
+            // Validasi max kehamilan (42 minggu batas overdue)
             if (weeks > 42) {
-                alert("Jarak tanggal terlalu jauh (lebih dari 42 minggu). Mohon cek kembali input tahun HPHT.");
+                alert("Jarak tanggal terlalu jauh (lebih dari 42 minggu). Mohon cek kembali tahun HPHT Anda.");
                 return;
             }
 
-            // Hitung HPL (Naegele's Rule simpel: HPHT + 280 hari)
+            // Hitung HPL (Naegele's Rule: HPHT + 280 hari)
             const dueDateObj = new Date(hphtDate);
             dueDateObj.setDate(dueDateObj.getDate() + 280);
             
             const options = { day: 'numeric', month: 'long', year: 'numeric' };
             const formattedDueDate = dueDateObj.toLocaleDateString('id-ID', options);
+            const usiaString = `${weeks} Minggu ${days} Hari`;
 
-            // Update UI Stats
-            document.getElementById('gestationalAge').innerText = `${weeks} Minggu ${days} Hari`;
+            // Update UI Statistik
+            document.getElementById('gestationalAge').innerText = usiaString;
             document.getElementById('dueDate').innerText = formattedDueDate;
 
             // Tentukan Trimester
             let trimester = "";
-            if (weeks < 14) trimester = "Trimester 1 (Pembentukan Organ)";
-            else if (weeks < 28) trimester = "Trimester 2 (Perkembangan Pesat)";
-            else trimester = "Trimester 3 (Pematangan & Persiapan Lahir)";
+            if (weeks < 14) trimester = "Trimester 1";
+            else if (weeks < 28) trimester = "Trimester 2";
+            else trimester = "Trimester 3";
             document.getElementById('trimesterInfo').innerText = trimester;
 
-            // Estimasi Berat & Advice Logic
+            // Perbarui Nasihat & Berat
             updateAdvice(weeks);
 
-            // Tampilkan hasil
+            // Tampilkan Area Hasil
             const resultArea = document.getElementById('result-area');
-            resultArea.style.display = 'block';
-            resultArea.scrollIntoView({ behavior: 'smooth' });
+            resultArea.classList.remove('hidden');
+            
+            // Retrigger animasi CSS
+            resultArea.classList.remove('fade-in');
+            void resultArea.offsetWidth; 
+            resultArea.classList.add('fade-in');
+
+            // Simpan ke Riwayat (Tabel)
+            saveHistory(hphtInput, usiaString, formattedDueDate);
+
+            // Scroll otomatis ke hasil
+            setTimeout(() => {
+                resultArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
         }
 
         function updateAdvice(weeks) {
@@ -347,7 +304,7 @@
             const foodEl = document.getElementById('foodAdvice');
             const medEl = document.getElementById('medAdvice');
 
-            // 1. Logika Berat Janin (Rata-rata WHO/Medis Sederhana)
+            // Logika Berat Janin Sederhana
             let weightTxt = "";
             if (weeks < 8) weightTxt = "< 1 gram";
             else if (weeks < 12) weightTxt = "14 - 20 gram";
@@ -361,59 +318,135 @@
             
             weightEl.innerText = weightTxt;
 
-            // 2. Logika Saran Makanan & Obat
+            // Class helper untuk Tailwind styling di dalam innerHTML
+            const listClass = "space-y-3 list-disc pl-4 text-gray-600 marker:text-brand-300";
+            const strongClass = "font-semibold text-gray-800 block mb-0.5";
+
+            // Logika Nasihat
             let foodContent = "";
             let medContent = "";
 
             if (weeks < 14) {
                 // Trimester 1
                 foodContent = `
-                    <ul class="advice-list">
-                        <li><strong>Jahe & Biskuit:</strong> Untuk mengurangi mual (Morning Sickness).</li>
-                        <li><strong>Sayuran Hijau:</strong> Bayam, brokoli (sumber Asam Folat).</li>
-                        <li><strong>Hindari:</strong> Makanan mentah/setengah matang (sushi, steak rare), nanas muda berlebih.</li>
-                        <li><strong>Protein:</strong> Telur matang sempurna, ayam.</li>
+                    <ul class="${listClass}">
+                        <li><span class="${strongClass}">Jahe & Biskuit</span>Untuk mengurangi mual (Morning Sickness).</li>
+                        <li><span class="${strongClass}">Sayuran Hijau</span>Bayam, brokoli sebagai sumber Asam Folat alami.</li>
+                        <li><span class="${strongClass}">Hindari</span>Makanan mentah/setengah matang (sushi, sate), nanas muda.</li>
                     </ul>`;
                 medContent = `
-                    <ul class="advice-list">
-                        <li><strong>Asam Folat (400mcg):</strong> SANGAT PENTING untuk mencegah cacat tabung saraf.</li>
-                        <li><strong>Vitamin B6:</strong> Jika mual berlebihan (konsul dokter).</li>
-                        <li><strong>Hindari:</strong> Obat jerawat (retinoid), obat diet.</li>
+                    <ul class="${listClass}">
+                        <li><span class="${strongClass}">Asam Folat (400mcg)</span>SANGAT PENTING untuk mencegah cacat tabung saraf.</li>
+                        <li><span class="${strongClass}">Vitamin B6</span>Jika mual berlebihan (konsultasikan dengan dokter).</li>
+                        <li><span class="${strongClass}">Peringatan</span>Hindari obat jerawat keras dan obat diet.</li>
                     </ul>`;
             } else if (weeks < 28) {
                 // Trimester 2
                 foodContent = `
-                    <ul class="advice-list">
-                        <li><strong>Kalsium Tinggi:</strong> Susu, yogurt, keju (untuk tulang janin).</li>
-                        <li><strong>Zat Besi:</strong> Daging merah, hati ayam (cegah anemia).</li>
-                        <li><strong>Serat:</strong> Buah-buahan (pepaya matang) untuk cegah sembelit.</li>
-                        <li><strong>Air Putih:</strong> Minimal 2.5 - 3 liter sehari.</li>
+                    <ul class="${listClass}">
+                        <li><span class="${strongClass}">Kalsium Tinggi</span>Susu, yogurt, keju untuk pembentukan tulang janin.</li>
+                        <li><span class="${strongClass}">Zat Besi</span>Daging merah, hati ayam untuk mencegah anemia.</li>
+                        <li><span class="${strongClass}">Serat & Cairan</span>Buah-buahan dan minimal 2.5 - 3 liter air/hari cegah sembelit.</li>
                     </ul>`;
                 medContent = `
-                    <ul class="advice-list">
-                        <li><strong>Tablet Tambah Darah (Fe):</strong> Rutin diminum (sebaiknya malam hari).</li>
-                        <li><strong>Kalsium & Vitamin D:</strong> Penunjang pertumbuhan tulang.</li>
-                        <li><strong>Vaksin TT:</strong> Cek jadwal dengan bidan/dokter.</li>
+                    <ul class="${listClass}">
+                        <li><span class="${strongClass}">Tablet Tambah Darah (Fe)</span>Rutin diminum (sebaiknya malam hari agar tidak mual).</li>
+                        <li><span class="${strongClass}">Kalsium & Vitamin D</span>Penunjang pertumbuhan tulang.</li>
+                        <li><span class="${strongClass}">Vaksin TT</span>Cek jadwal vaksinasi dengan bidan/dokter.</li>
                     </ul>`;
             } else {
                 // Trimester 3
                 foodContent = `
-                    <ul class="advice-list">
-                        <li><strong>Omega-3 (DHA):</strong> Ikan matang (salmon/kembung) untuk otak janin.</li>
-                        <li><strong>Karbohidrat Kompleks:</strong> Nasi merah, oat (energi persalinan).</li>
-                        <li><strong>Porsi Kecil tapi Sering:</strong> Untuk menghindari 'begah' atau heartburn.</li>
-                        <li><strong>Kurangi Garam:</strong> Untuk mencegah kaki bengkak.</li>
+                    <ul class="${listClass}">
+                        <li><span class="${strongClass}">Omega-3 (DHA)</span>Ikan matang (salmon/kembung) untuk otak janin.</li>
+                        <li><span class="${strongClass}">Karbohidrat Kompleks</span>Nasi merah, oat sebagai energi persalinan.</li>
+                        <li><span class="${strongClass}">Kurangi Garam & Porsi Kecil</span>Mencegah kaki bengkak dan asam lambung naik (heartburn).</li>
                     </ul>`;
                 medContent = `
-                    <ul class="advice-list">
-                        <li><strong>Lanjutkan Zat Besi & Kalsium:</strong> Hingga persalinan.</li>
-                        <li><strong>Persiapan Laktasi:</strong> Suplemen pelancar ASI (opsional/jika perlu).</li>
-                        <li><strong>Siapkan Tas Bersalin:</strong> Dokumen BPJS, KTP, baju bayi.</li>
+                    <ul class="${listClass}">
+                        <li><span class="${strongClass}">Lanjutkan Zat Besi & Kalsium</span>Diminum terus hingga proses persalinan.</li>
+                        <li><span class="${strongClass}">Persiapan Laktasi</span>Mulai perhatikan nutrisi ASI (opsional suplemen pelancar).</li>
+                        <li><span class="${strongClass}">Hospital Bag</span>Siapkan Dokumen BPJS, KTP, dan baju bayi/ibu.</li>
                     </ul>`;
             }
 
             foodEl.innerHTML = foodContent;
             medEl.innerHTML = medContent;
+        }
+
+        // --- FUNGSI RIWAYAT (HISTORY) ---
+
+        function saveHistory(hphtRaw, usia, hpl) {
+            // Ambil data yang ada atau buat array kosong
+            let history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+            
+            // Format Tanggal HPHT
+            const hphtDate = new Date(hphtRaw);
+            const optionsDate = { day: '2-digit', month: 'short', year: 'numeric' };
+            const formattedHpht = hphtDate.toLocaleDateString('id-ID', optionsDate);
+            
+            // Format Waktu Dihitung Saat Ini
+            const now = new Date();
+            const timeOptions = { hour: '2-digit', minute:'2-digit' };
+            const dateCalculated = `${now.toLocaleDateString('id-ID', optionsDate)} <span class="text-xs text-gray-400 ml-1">${now.toLocaleTimeString('id-ID', timeOptions)}</span>`;
+
+            // Objek data baru
+            const newEntry = {
+                dateCalculated: dateCalculated,
+                hpht: formattedHpht,
+                usia: usia,
+                hpl: hpl
+            };
+            
+            // Tambahkan di urutan pertama (paling atas)
+            history.unshift(newEntry);
+            
+            // Batasi hanya menyimpan 5 data terakhir
+            if (history.length > 5) {
+                history = history.slice(0, 5);
+            }
+            
+            // Simpan kembali ke LocalStorage
+            localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+            
+            // Perbarui tampilan tabel
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const history = JSON.parse(localStorage.getItem(HISTORY_KEY)) || [];
+            const historySection = document.getElementById('history-section');
+            const tbody = document.getElementById('history-tbody');
+            
+            // Sembunyikan bagian riwayat jika tidak ada data
+            if (history.length === 0) {
+                historySection.classList.add('hidden');
+                return;
+            }
+            
+            // Tampilkan bagian riwayat
+            historySection.classList.remove('hidden');
+            tbody.innerHTML = '';
+            
+            // Buat baris tabel untuk setiap data
+            history.forEach(entry => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-brand-50/40 transition-colors group';
+                tr.innerHTML = `
+                    <td class="p-4 text-sm text-gray-600 whitespace-nowrap">${entry.dateCalculated}</td>
+                    <td class="p-4 text-sm font-medium text-gray-800 whitespace-nowrap">${entry.hpht}</td>
+                    <td class="p-4 text-sm font-semibold text-brand-600 whitespace-nowrap bg-brand-50/20">${entry.usia}</td>
+                    <td class="p-4 text-sm font-bold text-purple-600 whitespace-nowrap">${entry.hpl}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function clearHistory() {
+            if(confirm('Apakah Anda yakin ingin menghapus semua riwayat pencarian?')) {
+                localStorage.removeItem(HISTORY_KEY);
+                renderHistory();
+            }
         }
     </script>
 </body>
